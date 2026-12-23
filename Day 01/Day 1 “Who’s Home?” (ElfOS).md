@@ -4,7 +4,10 @@
 **Event:** Advent of Cyber 2026  
 **Focus:** Windows user accounts, groups, and Security Event logs (4720 / 4624)
 
-![Advent of Cyber 2026 Day 1 Cover](screenshots/day1-cover.png)
+![Advent of Cyber 2026 Day 1 Cover](https://github.com/Kazi-Nazmus-Shakib/Advent-of-Cyber-2026/blob/main/Day%2001/Day01image1.png)
+<p align="center">
+  <em>Advent of Cyber 2026 – Day 1, “Who’s Home?” challenge overview</em>
+</p>
 
 ---
 
@@ -78,7 +81,14 @@ In this room, two Event IDs mattered most:
 
 ## Step-by-step investigation (Day 1)
 
-![ElfOS desktop tools](screenshots/day1-elfos-desktop.png)
+![ElfOS desktop tools](https://github.com/Kazi-Nazmus-Shakib/Advent-of-Cyber-2026/blob/main/Day%2001/Day01image2.png)
+![ElfOS desktop tools](https://github.com/Kazi-Nazmus-Shakib/Advent-of-Cyber-2026/blob/main/Day%2001/Day01image3.png)
+
+<p align="center">
+  <em>ElfOS workstation desktop showing the available investigation tools</em>
+</p>
+
+
 
 ### 1) Who has access? (Local Users and Groups)
 
@@ -91,7 +101,6 @@ What I found:
 - The machine had multiple accounts listed.
 - The **Administrators group** contained accounts that should be tightly controlled.
 
-**Screenshot placement:** Insert **PDF Page 2 screenshot** here (before the line: `### 1) Who has access? (Local Users and Groups)`)
 
 ---
 
@@ -103,7 +112,11 @@ Once I saw which accounts were in that group, I knew I had to treat them as high
 
 ---
 
-![Account creation events — Event ID 4720](screenshots/day1-account-creation.png)
+![Account creation events — Event ID 4720](https://github.com/Kazi-Nazmus-Shakib/Advent-of-Cyber-2026/blob/main/Day%2001/Day01image4.png)
+<p align="center">
+  <em>Security Event ID 4720 showing newly created user accounts and their creators</em>
+</p>
+
 
 ### 3) Who is new? (Event ID 4720 — account creation)
 
@@ -124,11 +137,15 @@ The room’s log evidence showed account creation events and—more importantly�
 This is where the “investigation” feeling really clicked for me:  
 Seeing the **built-in Administrator** account creating **betti_user** immediately raised a red flag. In a SOC mindset, built-in emergency accounts are supposed to be high-trust but low-frequency. If they’re being used normally, the incident severity increases.
 
-**Screenshot placement:** Insert **PDF Page 4 screenshot** here (before the line: `### 3) Who is new? (Event ID 4720 — account creation)`)
+
 
 ---
 
-![Suspicious remote logon — Event ID 4624](screenshots/day1-suspicious-logon.png)
+![Suspicious remote logon — Event ID 4624](https://github.com/Kazi-Nazmus-Shakib/Advent-of-Cyber-2026/blob/main/Day%2001/Day01image5.png)
+<p align="center">
+  <em>Security Event ID 4624 highlighting betti_user's suspicious remote logon activity</em>
+</p>
+
 
 ### 4) Who was active last night? (Event ID 4624 — logons)
 
@@ -155,11 +172,16 @@ At first, I reminded myself that off-hours doesn’t automatically mean maliciou
 
 But **betti_user logging in remotely at 03:12** didn’t have an immediate “safe explanation,” and when combined with the earlier admin account creation, it became the strongest suspect.
 
-**Screenshot placement:** Insert **PDF Page 3 screenshot** here (before the line: `### 4) Who was active last night? (Event ID 4624 — logons)`)
 
 ---
 
-![Notice Board and Mail context](screenshots/day1-notice-board.png)
+![Notice Board and Mail context](https://github.com/Kazi-Nazmus-Shakib/Advent-of-Cyber-2026/blob/main/Day%2001/Day01image6.png)
+![Notice Board and Mail context](https://github.com/Kazi-Nazmus-Shakib/Advent-of-Cyber-2026/blob/main/Day%2001/Day01image7.png)
+![Notice Board and Mail context](https://github.com/Kazi-Nazmus-Shakib/Advent-of-Cyber-2026/blob/main/Day%2001/Day01image8.png)
+
+<p align="center">
+  <em>Notice Board and email evidence used to validate account activity and investigate potential phishing</em>
+</p>
 
 ### 5) Check the alibis (Notice Board + Mail)
 
@@ -182,11 +204,13 @@ That helped me clear some activity as legitimate. The key issue remained **betti
 
 In SOC terms, this is exactly what “correlation” means: one piece alone can look harmless, but multiple pieces together create a consistent suspicious story.
 
-**Screenshot placement:** Insert **PDF Page 4 screenshot** here (before the line: `### 5) Check the alibis (Notice Board + Mail)`)
 
 ---
 
-![Account disabled and challenge flag](screenshots/day1-flag.png)
+![Account disabled and challenge flag](https://github.com/Kazi-Nazmus-Shakib/Advent-of-Cyber-2026/blob/main/Day%2001/Day01image9.png)
+<p align="center">
+  <em>betti_user successfully disabled as part of incident containment, revealing the challenge flag</em>
+</p>
 
 ### 6) Containment: disable the imposter account
 
@@ -196,7 +220,7 @@ So I went back to **Local Users and Groups**, opened the suspicious account (**b
 
 That is what led to the flag.
 
-**Screenshot placement:** Insert **PDF Page 6 screenshot** here (before the line: `### 6) Containment: disable the imposter account`)
+
 
 **Flag:** `THM{b3tt1_d4ngs_l0ck3d_0ut}`
 
