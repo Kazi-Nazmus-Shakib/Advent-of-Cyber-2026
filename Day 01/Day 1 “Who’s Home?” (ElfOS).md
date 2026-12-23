@@ -267,14 +267,6 @@ I really enjoyed the ElfOS storytelling approach—it made the technical investi
 
 Also, the theme around **Holly prioritizing her holiday / work-life balance** felt relevant. In a SOC career, mental health and sustainability aren’t optional—they directly affect performance. I’m Gen Z too, and I genuinely believe the best analysts are the ones who stay curious, but also know when to step back so they don’t burn out.
 
----
 
-## Screenshot placement recap (by PDF page)
-
-- **Page 1:** (cover/banner/overview) — if you want it at the top
-- **Page 2:** ElfOS desktop tools — insert before `### 1) Who has access?`
-- **Page 3:** suspicious remote logon (4624 / betti_user) — insert before `### 4) Who was active last night?`
-- **Page 4:** Notice Board context — insert before `### 5) Check the alibis`
-- **Page 6:** account disabled + flag — insert before `### 6) Containment`
 
 
